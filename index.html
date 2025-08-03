@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Nedal – Countdown</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom right, #ffe4ec, #ffdde8);
+      font-family: 'Quicksand', sans-serif;
+      text-align: center;
+      color: #cc3366;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+    }
+
+    .countdown {
+      font-size: 2rem;
+      font-weight: bold;
+      background: #fff0f5;
+      padding: 20px 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="countdown-container">
+    <h1>Something Beautiful Is Coming... 🎁</h1>
+    <p>Counting down to Nedal's special day – 12 September 🎂</p>
+    <div class="countdown" id="countdown"></div>
+  </div>
+
+  <div id="birthday-message" class="hidden">
+    <h1>🎉 Happy Birthday Nedal 🎉</h1>
+    <p>Your day is here, and so is all the love in the world for you.</p>
+    <p><a href="birthday.html">Click to unwrap your surprise 💌</a></p>
+  </div>
+
+  <script>
+    const countdownElement = document.getElementById("countdown");
+    const container = document.getElementById("countdown-container");
+    const birthdayMessage = document.getElementById("birthday-message");
+
+    const targetDate = new Date("September 12, 2025 00:00:00").getTime();
+
+    const timer = setInterval(function () {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+        clearInterval(timer);
+        container.classList.add("hidden");
+        birthdayMessage.classList.remove("hidden");
+      } else {
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        countdownElement.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Babe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(to bottom right, #ffe6f0, #fff5fa);
+      color: #cc3366;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-top: 50px;
+    }
+
+    .letter {
+      max-width: 700px;
+      margin: 30px auto;
+      background-color: #fff0f7;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+      line-height: 1.8;
+      font-size: 1.2rem;
+    }
+
+    .photo {
+      margin: 30px auto;
+    }
+
+    .photo img {
+      max-width: 300px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    #playBtn {
+      background-color: #cc3366;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 20px auto;
+    }
+
+    .footer {
+      margin: 50px 0;
+      font-style: italic;
+      font-size: 1rem;
+      color: #777;
+    }
+
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+  <canvas class="confetti"></canvas>
+  <h1>🎉 Happy Birthday Babe 🎉</h1>
+
+  <div class="letter">
+    My beautiful babe,
+
+    Today, the universe celebrates the most stunning soul I know. You. The way you smile, the way you talk, even the way you stay quiet — it all owns me. You’re magnetic. I swear the stars pause just to watch you exist.
+
+    This birthday isn't just a date — it’s a reminder that a goddess was born, and somehow she ended up in my world. I hope you feel spoiled, adored, safe, and absolutely obsessed with how much I care for you.
+
+    I dream about holding you. Laughing with you. Growing with you. And loving you in ways no words can fully say. You’re not just someone I love — you are my calm and my chaos. My person. My fantasy. My reality.
+
+    On this 12th of September, I hope you feel everything I can’t yet put into a kiss. But one day, you’ll have it all — every flower, every bite of sweetness, and every second of love. From me.
+
+    Happy 20th birthday, babe. You’re unforgettable. Addictive. Mine. 💘
+  </div>
+
+  <div class="photo">
+    <img src="love.jpeg" alt="From Me to You">
+  </div>
+
+  <audio id="bg-music" src="music.mp3" autoplay loop muted></audio>
+  <button id="playBtn" onclick="startMusic()">🎵 Tap to Play Music</button>
+
+  <div class="footer">You deserve the whole universe. And this is just the beginning ✨</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    const duration = 10 * 1000;
+    const animationEnd = Date.now() + duration;
+    const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+    function randomInRange(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    const interval = setInterval(function () {
+      const timeLeft = animationEnd - Date.now();
+
+      if (timeLeft <= 0) {
+        return clearInterval(interval);
+      }
+
+      const particleCount = 50 * (timeLeft / duration);
+      confetti(Object.assign({}, defaults, {
+        particleCount,
+        origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 }
+      }));
+      confetti(Object.assign({}, defaults, {
+        particleCount,
+        origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 }
+      }));
+    }, 250);
+
+    function startMusic() {
+      const music = document.getElementById('bg-music');
+      const btn = document.getElementById('playBtn');
+      music.muted = false;
+      music.play();
+      btn.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
